@@ -1,0 +1,4 @@
+# Solo los overlays de qa, uat y prod requieren revisión. Dev no tiene dueño: sus PRs se fusionan solos.
+/apps/*/overlays/qa/    @poc-argocd/qa
+/apps/*/overlays/uat/   @poc-argocd/qa
+/apps/*/overlays/prod/  @poc-argocd/sre

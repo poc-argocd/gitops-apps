@@ -1,0 +1,12 @@
+# Nunca subir secretos ni archivos generados
+.local/
+*.kubeconfig
+kubeconfig*
+*.pem
+*.key
+*.p12
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
