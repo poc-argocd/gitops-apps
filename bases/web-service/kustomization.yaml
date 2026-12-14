@@ -1,0 +1,10 @@
+# Plantilla común para cualquier servicio web: Deployment, Service, HPA y PDB.
+# No se despliega sola: cada app la usa desde apps/<app>/base y le pone nombre, puerto y health checks.
+# Lo que es igual para TODAS las apps vive aquí; lo propio de una app, en su base; lo de un ambiente, en su overlay.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+  - hpa.yaml
+  - pdb.yaml

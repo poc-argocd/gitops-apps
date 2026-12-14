@@ -1,0 +1,45 @@
+# Deployment genérico. Sin "replicas": las réplicas las controla el HPA.
+# - image "app-image": nombre lógico; cada overlay lo reemplaza por la imagen real con "images:" (el CI cambia solo el tag).
+# - ConfigMap "config": lo genera la base de la app (configMapGenerator); su hash reinicia los pods al cambiar una variable.
+# - Puerto 8080 y /healthz son valores por defecto; la base de la app los ajusta.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: web
+    spec:
+      containers:
+        - name: app
+          image: app-image
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: config
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
