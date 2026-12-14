@@ -19,4 +19,4 @@ configMapGenerator:
 images:
 - name: app-image
   newName: ghcr.io/poc-argocd/pagos-api
-  newTag: 981e8fa
+  newTag: 024cd14
