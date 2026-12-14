@@ -1,0 +1,11 @@
+# En mantenimientos (drain de nodos) nunca saca más de 1 pod a la vez.
+# maxUnavailable (y no minAvailable) para no bloquear el drain cuando hay 1 sola réplica.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: web

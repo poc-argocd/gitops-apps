@@ -1,0 +1,28 @@
+# Base de pagos-api: lo que es IGUAL en los 4 ambientes.
+# Usa la plantilla bases/web-service y le pone nombre (prefijo pagos-api-), namespace, puerto y health checks.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pagos-api
+namePrefix: pagos-api-
+labels:
+  - pairs:
+      app.kubernetes.io/name: pagos-api
+      app.kubernetes.io/part-of: pagos
+    includeSelectors: true
+resources:
+  - ../../../bases/web-service
+patches:
+  - path: patch-deployment.yaml
+  # podinfo escucha en 9898 (la plantilla trae 8080). Se reemplaza por índice para no duplicar el puerto "http".
+  - target:
+      kind: Deployment
+      name: web
+    patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/ports/0/containerPort
+        value: 9898
+# Variables comunes. Cada overlay agrega o pisa las suyas con behavior: merge (config.env).
+configMapGenerator:
+  - name: config
+    envs:
+      - config.env

@@ -1,0 +1,21 @@
+# Lo propio de pagos-api (podinfo): health check de readiness en /readyz (liveness usa /healthz de la plantilla),
+# y la contraseña de base de datos leída del Secret que crea External Secrets (ver externalsecret.yaml de cada overlay).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  template:
+    spec:
+      containers:
+        - name: app
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pagos-api-db
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http

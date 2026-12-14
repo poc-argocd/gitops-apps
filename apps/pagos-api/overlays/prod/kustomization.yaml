@@ -1,0 +1,22 @@
+# Overlay de pagos-api en prod: SOLO lo que cambia en este ambiente.
+# - images: el tag lo cambia el CI (kustomize edit set image) con un PR del bot. Es lo único que toca el pipeline.
+# - config.env: variables de prod (se fusionan con las de la base).
+# - patch-hpa.yaml: mínimo y máximo de réplicas de prod.
+# - externalsecret.yaml: la contraseña de BD de prod, traída por External Secrets desde el store "fake".
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: pagos-api
+resources:
+- ../../base
+- externalsecret.yaml
+patches:
+- path: patch-hpa.yaml
+configMapGenerator:
+- behavior: merge
+  envs:
+  - config.env
+  name: config
+images:
+- name: app-image
+  newName: ghcr.io/stefanprodan/podinfo
+  newTag: 6.17.0

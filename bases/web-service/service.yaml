@@ -1,0 +1,12 @@
+# Service interno (ClusterIP) en el puerto 80, que apunta al puerto con nombre "http" del contenedor.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app.kubernetes.io/component: web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
