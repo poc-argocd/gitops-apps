@@ -18,5 +18,5 @@ configMapGenerator:
   name: config
 images:
 - name: app-image
-  newName: ghcr.io/stefanprodan/podinfo
-  newTag: 6.17.0
+  newName: ghcr.io/poc-argocd/pagos-api
+  newTag: 09cfef9
